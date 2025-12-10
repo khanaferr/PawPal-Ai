@@ -1,0 +1,165 @@
+{
+  "pets": [
+    {
+      "id": 1,
+      "name": "Max",
+      "species": "Dog",
+      "breed": "Golden Retriever",
+      "age": 3,
+      "energy": "High",
+      "size": "Large",
+      "temperament": [
+        "Friendly",
+        "Active",
+        "Loyal"
+      ],
+      "adoption_fee": 250,
+      "status": "Available"
+    },
+    {
+      "id": 2,
+      "name": "Luna",
+      "species": "Cat",
+      "breed": "Persian",
+      "age": 2,
+      "energy": "Low",
+      "size": "Medium",
+      "temperament": [
+        "Calm",
+        "Gentle",
+        "Independent"
+      ],
+      "adoption_fee": 200,
+      "status": "Available"
+    },
+    {
+      "id": 3,
+      "name": "Buddy",
+      "species": "Dog",
+      "breed": "Beagle",
+      "age": 4,
+      "energy": "High",
+      "size": "Medium",
+      "temperament": [
+        "Playful",
+        "Curious",
+        "Energetic"
+      ],
+      "adoption_fee": 180,
+      "status": "Available"
+    },
+    {
+      "id": 4,
+      "name": "Whiskers",
+      "species": "Cat",
+      "breed": "Siamese",
+      "age": 1,
+      "energy": "High",
+      "size": "Small",
+      "temperament": [
+        "Vocal",
+        "Active",
+        "Social"
+      ],
+      "adoption_fee": 220,
+      "status": "Available"
+    },
+    {
+      "id": 5,
+      "name": "Rocky",
+      "species": "Dog",
+      "breed": "Bulldog",
+      "age": 5,
+      "energy": "Low",
+      "size": "Medium",
+      "temperament": [
+        "Calm",
+        "Friendly",
+        "Stubborn"
+      ],
+      "adoption_fee": 300,
+      "status": "Available"
+    },
+    {
+      "id": 6,
+      "name": "Mittens",
+      "species": "Cat",
+      "breed": "Maine Coon",
+      "age": 3,
+      "energy": "Medium",
+      "size": "Large",
+      "temperament": [
+        "Gentle",
+        "Friendly",
+        "Playful"
+      ],
+      "adoption_fee": 280,
+      "status": "Available"
+    },
+    {
+      "id": 7,
+      "name": "Charlie",
+      "species": "Dog",
+      "breed": "Poodle",
+      "age": 2,
+      "energy": "Medium",
+      "size": "Medium",
+      "temperament": [
+        "Intelligent",
+        "Active",
+        "Friendly"
+      ],
+      "adoption_fee": 240,
+      "status": "Available"
+    },
+    {
+      "id": 8,
+      "name": "Shadow",
+      "species": "Cat",
+      "breed": "British Shorthair",
+      "age": 4,
+      "energy": "Low",
+      "size": "Medium",
+      "temperament": [
+        "Calm",
+        "Independent",
+        "Quiet"
+      ],
+      "adoption_fee": 210,
+      "status": "Available"
+    },
+    {
+      "id": 9,
+      "name": "Louna",
+      "species": "Dog",
+      "breed": "German Shepherd",
+      "age": 2,
+      "energy": "Medium",
+      "size": "Medium",
+      "temperament": [
+        "Happy",
+        "Healthy",
+        "Energy"
+      ],
+      "adoption_fee": 0,
+      "status": "User Added"
+    },
+    {
+      "id": 10,
+      "name": "hasan",
+      "species": "Other",
+      "breed": "mamal",
+      "age": 4,
+      "energy": "High",
+      "size": "Large",
+      "temperament": [
+        "friendly",
+        "cute",
+        "big",
+        "handsome"
+      ],
+      "adoption_fee": 600,
+      "status": "User Added"
+    }
+  ]
+}
