@@ -19,9 +19,7 @@ from pawpal_db import (
     get_all_pets
 )
 
-# --------------------------------------------------
 # Setup
-# --------------------------------------------------
 load_dotenv()
 load_database()
 
@@ -31,9 +29,7 @@ st.set_page_config(
     layout="wide"
 )
 
-# --------------------------------------------------
 # Session State
-# --------------------------------------------------
 if "messages" not in st.session_state:
     st.session_state.messages = [
         {
@@ -48,9 +44,7 @@ if "indexed" not in st.session_state:
 if "collection_count" not in st.session_state:
     st.session_state.collection_count = 0
 
-# --------------------------------------------------
 # API Detection
-# --------------------------------------------------
 deepseek_key = os.getenv("DEEPSEEK_API_KEY")
 openai_key = os.getenv("OPENAI_API_KEY")
 
@@ -60,9 +54,7 @@ api_provider = "deepseek" if deepseek_key else ("openai" if openai_key else None
 if api_provider:
     st.session_state.api_provider = api_provider
 
-# --------------------------------------------------
 # Header
-# --------------------------------------------------
 header_left, header_right = st.columns([3, 1])
 
 with header_left:
@@ -75,9 +67,7 @@ with header_right:
         "Ready" if api_key else "API Missing"
     )
 
-# --------------------------------------------------
 # Sidebar
-# --------------------------------------------------
 with st.sidebar:
     st.subheader("Configuration")
 
@@ -108,9 +98,7 @@ with st.sidebar:
     index_btn = col_a.button("Index", use_container_width=True)
     clear_btn = col_b.button("Clear", use_container_width=True)
 
-# --------------------------------------------------
 # Index Documents
-# --------------------------------------------------
 if index_btn:
     if not uploaded_files:
         st.error("Upload files first.")
@@ -155,9 +143,7 @@ if index_btn:
             finally:
                 shutil.rmtree(upload_dir)
 
-# --------------------------------------------------
 # Clear Knowledge Base
-# --------------------------------------------------
 if clear_btn:
     try:
         client = get_vector_db_client()
@@ -172,14 +158,10 @@ if clear_btn:
     except Exception as e:
         st.error(str(e))
 
-# --------------------------------------------------
 # Tabs
-# --------------------------------------------------
 tab_chat, tab_db, tab_about = st.tabs(["Chat", "Pet Database", "About"])
 
-# --------------------------------------------------
 # Chat Tab
-# --------------------------------------------------
 with tab_chat:
     st.subheader("Chat Assistant")
 
@@ -212,15 +194,13 @@ with tab_chat:
                     except Exception as e:
                         st.error(str(e))
 
-# --------------------------------------------------
 # Pet Database Tab
-# --------------------------------------------------
 with tab_db:
     st.subheader("Pet Database")
 
     add_tab, browse_tab = st.tabs(["Add Pet", "Browse Pets"])
 
-    # -------- Add Pet --------
+    # Add Pet
     with add_tab:
         with st.form("add_pet_form"):
             c1, c2, c3 = st.columns(3)
@@ -259,7 +239,7 @@ with tab_db:
                     )
                     st.success("Pet added successfully.")
 
-    # -------- Browse Pets --------
+    # Browse Pets
     with browse_tab:
         f1, f2, f3 = st.columns(3)
 
@@ -290,9 +270,7 @@ with tab_db:
                         delete_pet(pet["id"])
                         st.rerun()
 
-# --------------------------------------------------
 # About Tab
-# --------------------------------------------------
 with tab_about:
     st.subheader("About PawPal")
 
