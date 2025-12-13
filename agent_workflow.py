@@ -5,6 +5,7 @@ Multi-Agent Workflow System implementing multiple agent patterns:
 3. Parallel Pattern - Runs multiple agents simultaneously when needed
 """
 import json
+import re
 from openai import OpenAI
 from pawpal_db import search_pets_tool, get_statistics, PET_DB
 from rag_embedding import embed_texts
@@ -12,13 +13,30 @@ from rag_vector_db import get_db_collection
 from rag_similarity import retrieve_relevant_chunks
 from rag_prompt import prepare_prompt
 from rag_call_llm import generate_answer
+
+def clean_json_response(response_content):
+    """
+    Helper to extract JSON from LLM response, handling Markdown code blocks.
+    """
+    try:
+        # If content is wrapped in code blocks, extract it
+        if "```" in response_content:
+            # Look for json block specifically or just generic code block
+            pattern = r"```(?:json)?\s*(.*?)\s*```"
+            match = re.search(pattern, response_content, re.DOTALL)
+            if match:
+                response_content = match.group(1)
+        return response_content.strip()
+    except Exception:
+        return response_content
+
 def router_agent(user_query, client, model="deepseek-chat"):
     """
     Router Agent Pattern: Classifies queries and routes to appropriate specialist.
-    Uses dictionary for routing decisions. Has keyword-based fallback if API fails.
     """
     query_lower = user_query.lower()
     
+    # Keyword based fallback (Fast path)
     adoption_keywords = ["adopt", "adoption", "pet for", "pets for", "looking for", "want a", "find a", "search for", "available", "breed", "breeds"]
     medical_keywords = ["symptom", "sick", "ill", "disease", "health", "medical", "vet", "veterinary", "treatment", "medicine", "poison", "toxic", "injury", "pain"]
     stats_keywords = ["statistic", "stats", "count", "total", "how many", "database", "summary", "overview"]
@@ -27,11 +45,12 @@ def router_agent(user_query, client, model="deepseek-chat"):
     medical_score = sum(1 for keyword in medical_keywords if keyword in query_lower)
     stats_score = sum(1 for keyword in stats_keywords if keyword in query_lower)
     
+    # Heuristic check first to save API calls
     if adoption_score > 0 and adoption_score >= medical_score and adoption_score >= stats_score:
-        return "adoption_agent", 0.8
+        return "adoption_agent", 0.9
     
     if stats_score > 0 and stats_score >= medical_score:
-        return "stats_agent", 0.8
+        return "stats_agent", 0.9
     
     router_prompt = f"""
     Classify this query: "{user_query}"
@@ -50,7 +69,10 @@ def router_agent(user_query, client, model="deepseek-chat"):
             response_format={"type": "json_object"},
             temperature=0.1
         )
-        result = json.loads(router_res.choices[0].message.content)
+        
+        # Clean and parse JSON
+        content = clean_json_response(router_res.choices[0].message.content)
+        result = json.loads(content)
         
         routing_map = {
             "ADOPTION": "adoption_agent",
@@ -60,13 +82,8 @@ def router_agent(user_query, client, model="deepseek-chat"):
         
         return routing_map.get(result.get("category", "MEDICAL"), "vet_agent"), result.get("confidence", 0.5)
     except Exception as e:
-        error_str = str(e).lower()
-        if "402" in error_str or "insufficient" in error_str or "balance" in error_str:
-            if adoption_score > 0:
-                return "adoption_agent", 0.7
-            if stats_score > 0:
-                return "stats_agent", 0.7
         print(f"Router error: {e}")
+        # Fallback logic if LLM fails
         if adoption_score > 0:
             return "adoption_agent", 0.6
         if stats_score > 0:
@@ -76,7 +93,6 @@ def router_agent(user_query, client, model="deepseek-chat"):
 def adoption_agent(user_query, client, model="deepseek-chat"):
     """
     Adoption Agent: Extracts parameters and uses tool to search pet database.
-    Implements tool-use pattern with dictionary parameter extraction.
     """
     extract_prompt = f"""
     Extract pet preferences from: "{user_query}"
@@ -91,7 +107,10 @@ def adoption_agent(user_query, client, model="deepseek-chat"):
             response_format={"type": "json_object"},
             temperature=0.2
         )
-        params = json.loads(tool_res.choices[0].message.content)
+        
+        # Clean and parse JSON
+        content = clean_json_response(tool_res.choices[0].message.content)
+        params = json.loads(content)
         
         clean_params = {
             k: v for k, v in params.items() 
@@ -109,10 +128,13 @@ def adoption_agent(user_query, client, model="deepseek-chat"):
             stats = get_statistics()
             return f"**PawPal Matchmaker:** No matches found for your criteria. We have {stats['total_pets']} pets available. Try adjusting your search!"
         
-        formatted_matches = [
-            f"**{p['name']}** ({p['breed']}, {p['age']} years, {p['energy']} energy) - ${p['adoption_fee']}"
-            for p in matches
-        ]
+        formatted_matches = []
+        for p in matches:
+            fee = p.get("adoption_fee", 0) or 0
+            fee_text = f"${fee}" if fee > 0 else "Free"
+            formatted_matches.append(
+                f"- **{p['name']}** ({p['breed']}, {p['age']} years, {p['energy']} energy) — {fee_text}"
+            )
         
         return f"**PawPal Matchmaker:** Found {len(matches)} matches!\n\n" + "\n".join(formatted_matches)
     except Exception as e:
@@ -121,16 +143,12 @@ def adoption_agent(user_query, client, model="deepseek-chat"):
 def vet_agent(user_query, client, api_key, api_provider=None):
     """
     Vet Agent: Uses RAG to retrieve context and generate medical advice.
-    Implements RAG pattern with vector search.
-    
-    Args:
-        user_query: The user's veterinary question
-        client: OpenAI client instance (for consistency, though not used here)
-        api_key: API key for LLM calls
-        api_provider: Optional provider name ("deepseek" or "openai")
     """
     try:
         collection = get_db_collection("vet_knowledge_base")
+        if not collection:
+            return "**Dr. PawPal (Vet):** Error accessing knowledge base."
+
         query_embeddings = embed_texts([user_query])
         results = retrieve_relevant_chunks(query_embeddings, collection, top_k=4)
         
@@ -148,11 +166,13 @@ def vet_agent(user_query, client, api_key, api_provider=None):
 
 def stats_agent(user_query, client):
     """
-    Statistics Agent: Provides database statistics using dictionary operations.
+    Statistics Agent: Provides database statistics.
     """
     try:
         stats = get_statistics()
         
+        # Safe newline handling for f-strings
+        nl = "\n"
         stats_text = f"""
 **PawPal Statistics:**
 - Total Pets Available: {stats['total_pets']}
@@ -160,10 +180,10 @@ def stats_agent(user_query, client):
 - Average Adoption Fee: ${stats['average_fee']:.2f}
 
 **By Species:**
-{chr(10).join([f"  - {species}: {count}" for species, count in stats['by_species'].items()])}
+{nl.join([f"  - {species}: {count}" for species, count in stats['by_species'].items()])}
 
 **By Energy Level:**
-{chr(10).join([f"  - {energy}: {count}" for energy, count in stats['by_energy'].items()])}
+{nl.join([f"  - {energy}: {count}" for energy, count in stats['by_energy'].items()])}
 """
         return stats_text
     except Exception as e:
@@ -172,7 +192,6 @@ def stats_agent(user_query, client):
 def sequential_orchestrator(user_query, client, api_key, model="deepseek-chat", api_provider=None):
     """
     Sequential Orchestrator Pattern: Coordinates multiple agents in sequence.
-    First routes, then executes specialized agent, then optionally enriches response.
     """
     agent_type, confidence = router_agent(user_query, client, model)
     
@@ -189,18 +208,11 @@ def sequential_orchestrator(user_query, client, api_key, model="deepseek-chat", 
         enrichment = f"\n\n*Note: I'm {confidence*100:.0f}% confident this is the right answer. If this doesn't help, please rephrase your question.*"
         response += enrichment
     
-        return response
+    return response
 
 def run_agent_system(user_query, api_key, api_provider=None):
     """
     Main entry point for the multi-agent system.
-    Implements Router + Sequential Orchestrator patterns.
-    Automatically detects DeepSeek API key and uses appropriate model.
-    
-    Args:
-        user_query: The user's query
-        api_key: The API key to use
-        api_provider: Optional provider name ("deepseek" or "openai") to avoid detection issues
     """
     if not api_key:
         return "Error: API key is required."
@@ -209,6 +221,7 @@ def run_agent_system(user_query, api_key, api_provider=None):
         api_key = api_key.strip() if api_key else None
         
         base_url = None
+        # Detect provider logic
         if api_provider and api_provider.lower() == "deepseek":
             is_deepseek = True
         elif api_provider and api_provider.lower() == "openai":

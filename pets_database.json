@@ -143,23 +143,6 @@
       ],
       "adoption_fee": 0,
       "status": "User Added"
-    },
-    {
-      "id": 10,
-      "name": "hasan",
-      "species": "Other",
-      "breed": "mamal",
-      "age": 4,
-      "energy": "High",
-      "size": "Large",
-      "temperament": [
-        "friendly",
-        "cute",
-        "big",
-        "handsome"
-      ],
-      "adoption_fee": 600,
-      "status": "User Added"
     }
   ]
 }

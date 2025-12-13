@@ -1,0 +1,76 @@
+Pet Profile: Luna
+Species: Dog
+Breed: German Shepherd
+Age: 2 years old
+Gender: Female
+Energy Level: High
+Temperament: Intelligent, loyal, and protective. She is very active and requires daily mental stimulation and physical exercise.
+Medical History: Fully vaccinated, spayed. No known allergies.
+Good with Kids: Yes, but supervision is recommended due to her size and energy.
+Good with Other Pets: gets along with other dogs after proper introduction; chases cats.
+Background: Luna was adopted from a local shelter when she was a puppy. She excels in obedience training and loves playing fetch.
+Diet: High-protein dry kibble mixed with wet food twice a day.
+
+---------------------------------------------------
+
+Pet Profile: Bella
+Species: Cat
+Breed: Ragdoll
+Age: 4 years old
+Gender: Female
+Energy Level: Low
+Temperament: Gentle, affectionate, and calm.
+Bella is a lap cat who enjoys lounging and being brushed. Ideally suited for a quiet home.
+Medical History: Spayed. Has a sensitive stomach, requires grain-free diet.
+Good with Kids: Yes, very tolerant of gentle children.
+Good with Other Pets: Gets along well with other cats and calm dogs.
+Background: Surrendered by previous owner due to allergies.
+Diet: Grain-free wet food, small portions three times a day.
+
+---------------------------------------------------
+
+Pet Profile: Rocky
+Species: Dog
+Breed: Boxer
+Age: 3 years old
+Gender: Male
+Energy Level: High
+Temperament: Playful, energetic, and goofy.
+Rocky needs a lot of exercise and loves to run. He is working on not jumping up on people.
+Medical History: Neutered, up to date on shots. Mild seasonal allergies (spring).
+Good with Kids: Yes, loves kids but can be boisterous.
+Good with Other Pets: High play drive, best with other active dogs.
+Background: Found as a stray, rehabilitated for 6 months.
+Diet: Standard kibble with salmon oil supplement for coat health.
+
+---------------------------------------------------
+
+Pet Profile: Coco
+Species: Rabbit
+Breed: Holland Lop
+Age: 1 year old
+Gender: Male
+Energy Level: Medium
+Temperament: Curious, skittish at first, but affectionate once comfortable.
+Coco loves exploring safe spaces and is litter-box trained. He needs plenty of hay and chew toys.
+Medical History: Neutered. Teeth checked recently (healthy).
+Good with Kids: Better with older children who understand how to handle delicate animals.
+Good with Other Pets: Good with calm cats; not recommended with high-prey-drive dogs.
+Background: Born in foster care after his mother was rescued.
+Diet: Timothy hay (unlimited), fresh leafy greens, and limited pellets.
+
+---------------------------------------------------
+
+Pet Profile: Duke
+Species: Dog
+Breed: Labrador Retriever
+Age: 8 years old
+Gender: Male
+Energy Level: Low
+Temperament: Calm, patient, and very food-motivated.
+Duke is a gentle senior who enjoys slow walks and napping on the couch. He knows basic commands.
+Medical History: Neutered. Has mild arthritis in hips; takes daily joint supplements.
+Good with Kids: Yes, excellent with children of all ages.
+Good with Other Pets: Gets along with everyone. Ignores cats.
+Background: His previous owner moved to a nursing home and could not take him.
+Diet: Senior weight-management kibble to reduce stress on joints.
